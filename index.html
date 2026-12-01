@@ -8,13 +8,13 @@
 <style>
 :root{color-scheme:light;
  --page:#f9f9f7;--surface:#fcfcfb;--ink:#0b0b0b;--ink2:#52514e;--muted:#898781;--grid:#e1e0d9;--ring:rgba(11,11,11,.10);
- --s1:#2a78d6;--hover:rgba(42,120,214,.07);--chip:#efeee9}
+ --s1:#2a78d6;--s2:#eb6834;--hover:rgba(42,120,214,.07);--chip:#efeee9;--danger:#c4352b;--editbg:#fff8e6;--editring:#e7c766}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){color-scheme:dark;
  --page:#0d0d0d;--surface:#1a1a19;--ink:#f0efec;--ink2:#c3c2b7;--muted:#898781;--grid:#2c2c2a;--ring:rgba(255,255,255,.10);
- --s1:#3987e5;--hover:rgba(57,135,229,.10);--chip:#242423}}
+ --s1:#3987e5;--s2:#d95926;--hover:rgba(57,135,229,.10);--chip:#242423;--danger:#e2675d;--editbg:#2a2412;--editring:#6b5a22}}
 :root[data-theme="dark"]{color-scheme:dark;
  --page:#0d0d0d;--surface:#1a1a19;--ink:#f0efec;--ink2:#c3c2b7;--muted:#898781;--grid:#2c2c2a;--ring:rgba(255,255,255,.10);
- --s1:#3987e5;--hover:rgba(57,135,229,.10);--chip:#242423}
+ --s1:#3987e5;--s2:#d95926;--hover:rgba(57,135,229,.10);--chip:#242423;--danger:#e2675d;--editbg:#2a2412;--editring:#6b5a22}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--page);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -22,6 +22,7 @@ body{margin:0;background:var(--page);color:var(--ink);font:15px/1.55 system-ui,-
 .hero{padding:64px 0 24px}
 .eyebrow{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
 h1{font-size:42px;line-height:1.08;letter-spacing:-.025em;margin:0 0 16px;font-weight:700;max-width:860px}
+h2{font-size:22px;letter-spacing:-.02em;margin:8px 0 4px}
 .lede{color:var(--ink2);font-size:17px;max-width:760px;margin:0}
 .facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin:22px 0 0;padding:0;list-style:none;color:var(--ink2);font-size:13.5px}
 .facts b{color:var(--ink);font-weight:650}
@@ -30,9 +31,7 @@ h1{font-size:42px;line-height:1.08;letter-spacing:-.025em;margin:0 0 16px;font-w
 .bar button{background:none;border:0;color:var(--ink2);font:600 13.5px system-ui,-apple-system,"Segoe UI",sans-serif;padding:7px 13px;border-radius:999px;cursor:pointer;white-space:nowrap}
 .bar button:hover{background:var(--hover)}
 .bar button.on{background:var(--ink);color:var(--page)}
-.bar .sp{flex:1}
-.bar label{font-size:13px;color:var(--ink2);white-space:nowrap;display:flex;gap:6px;align-items:center;padding-left:10px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(520px,1fr));gap:18px;padding:24px 0 64px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(520px,1fr));gap:18px;padding:24px 0 40px}
 .card{background:var(--surface);border-radius:14px;box-shadow:0 0 0 1px var(--ring);overflow:hidden;display:flex;flex-direction:column}
 .card video{display:block;width:100%;aspect-ratio:16/5;background:#000}
 .meta{padding:12px 16px 14px;display:flex;flex-direction:column;gap:4px}
@@ -40,18 +39,48 @@ h1{font-size:42px;line-height:1.08;letter-spacing:-.025em;margin:0 0 16px;font-w
 .meta .s{color:var(--ink2);font-size:13.5px}
 .meta .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .chip{background:var(--chip);color:var(--ink2);border-radius:999px;font-size:12px;padding:2px 9px;white-space:nowrap}
+.chip.own{color:var(--s2);font-weight:600}
 .chip.sp{color:var(--s1)}
 footer{color:var(--muted);font-size:12.5px;padding:0 0 48px}
-@media (max-width:620px){.wrap{padding:0 16px}h1{font-size:31px}.hero{padding-top:40px}.grid{grid-template-columns:1fr}}
+/* edit mode */
+.editbar{display:none;position:sticky;top:0;z-index:6;background:var(--editbg);border-bottom:1px solid var(--editring)}
+.editing .editbar{display:block}
+.editing .bar{top:52px}
+.editbar .wrap{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding-top:10px;padding-bottom:10px;font-size:13.5px}
+.editbar b{font-weight:650}
+.editbar .sp{flex:1}
+.btn{font:600 13px system-ui,-apple-system,"Segoe UI",sans-serif;border:0;border-radius:8px;padding:6px 11px;cursor:pointer;background:var(--chip);color:var(--ink)}
+.btn:hover{filter:brightness(.95)}
+.btn.pri{background:var(--ink);color:var(--page)}
+.btn.del{color:var(--danger)}
+.tools{display:none;gap:6px;padding:0 16px 14px;flex-wrap:wrap;align-items:center}
+.editing .tools{display:flex}
+.tools .num{font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted);margin-right:auto}
+.tray{display:none;padding:8px 0 40px}
+.editing .tray{display:block}
+.tray .grid{padding-top:12px}
+.tray .card{opacity:.92}
+.hint{color:var(--muted);font-size:13px;margin:0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--page);padding:8px 14px;border-radius:10px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+@media (max-width:620px){.wrap{padding:0 16px}h1{font-size:31px}.hero{padding-top:40px}.grid{grid-template-columns:1fr}.editing .bar{top:0;position:static}}
 </style>
 </head>
 <body>
+<div class="editbar"><div class="wrap">
+  <span><b>Editing order</b> · <span id="cnt"></span></span>
+  <span class="hint">Changes save in this browser.</span>
+  <span class="sp"></span>
+  <button class="btn" id="copy">Copy order</button>
+  <button class="btn" id="reset">Reset</button>
+  <a class="btn pri" id="done" href="./">Done</a>
+</div></div>
 <header class="wrap hero">
   <p class="eyebrow">Human Archive · stereo egocentric</p>
   <h1>Hands at work, with sound</h1>
-  <p class="lede">50 head-mounted stereo clips of skilled manual tasks — stitching, cutting, wiring, assembly, food prep and more — each with the camera's own microphone track. Every clip was chosen for continuous two-hand tracking and for active audio: people talking, instructions, and the sounds of the work itself.</p>
+  <p class="lede"><span id="nlede">50</span> head-mounted stereo clips of skilled manual work — stitching, cutting, sorting, wiring, packing, food prep and more — each with the camera's own microphone track. Clips were chosen for continuous two-hand tracking, real hand movement, and active audio. The first clips are ones where the wearer is talking while they work.</p>
   <ul class="facts">
-    <li><b>50</b> clips</li>
+    <li><b id="nfact">50</b> clips</li>
     <li><b>30 s</b> each</li>
     <li><b>Side-by-side stereo</b> (left | right eye), shown at 1920×600</li>
     <li><b>Original audio</b>, 48 kHz stereo microphone</li>
@@ -59,28 +88,84 @@ footer{color:var(--muted);font-size:12.5px;padding:0 0 48px}
 </header>
 <div class="bar"><div class="wrap" id="filters"></div></div>
 <main class="wrap"><div class="grid" id="grid"></div></main>
-<footer class="wrap">Preview encodes (H.264, 30 fps). Source footage is 3840×1200 stereo with per-frame IMU; the audio is unedited. Tap a clip to play with sound — starting one pauses the others.</footer>
+<section class="wrap tray" id="removedSec"><h2>Removed</h2><p class="hint">Hidden from the page. Restore puts a clip back at the bottom.</p><div class="grid" id="removed"></div></section>
+<section class="wrap tray" id="reserveSec"><h2>Reserve clips</h2><p class="hint">Not on the page yet. Add one at the top or bottom.</p><div class="grid" id="reserve"></div></section>
+<footer class="wrap">Preview encodes (H.264, 30 fps). Source footage is 3840×1200 stereo with per-frame IMU; the audio is unedited. Starting a clip pauses the others.</footer>
+<div class="toast" id="toast"></div>
 <script>
-const D=[{"id": "clip01", "task": "Fabric seam stitching", "spec": "Stitching folded fabric edges on machine", "env": "Textiles and Garments", "country": "India", "speech": 30}, {"id": "clip02", "task": "Textile folding", "spec": "Unpicking stitches from a garment seam", "env": "Sanitation Services", "country": "India", "speech": 30}, {"id": "clip03", "task": "Dough shaping", "spec": "Shaping dough on a floured work surface", "env": "Food and Beverage", "country": "India", "speech": 30}, {"id": "clip04", "task": "Equipment servicing", "spec": "Turning a motorcycle engine fastener", "env": "Automobile", "country": "India", "speech": 30}, {"id": "clip05", "task": "Electrical equipment repair", "spec": "Inspecting and cleaning phone components", "env": "Repair and Servicing", "country": "India", "speech": 30}, {"id": "clip06", "task": "Textile folding", "spec": "Folding garments on a bed", "env": "Retail Trade", "country": "India", "speech": 30}, {"id": "clip07", "task": "Net repair", "spec": "Tying cord onto a net fitting", "env": "Agriculture and Farming", "country": "India", "speech": 30}, {"id": "clip08", "task": "Vinyl film application", "spec": "Smoothing film along display case frame", "env": "Retail Trade", "country": "India", "speech": 30}, {"id": "clip09", "task": "Leaf stripping", "spec": "Stripping leaves from plant stems", "env": "Agriculture and Farming", "country": "India", "speech": 30}, {"id": "clip10", "task": "Seedling planting", "spec": "Mounding soil around seedling", "env": "Agriculture and Farming", "country": "India", "speech": 30}, {"id": "clip11", "task": "Leaf stripping", "spec": "Stripping leaves from leafy sprigs", "env": "Agriculture and Farming", "country": "India", "speech": 29}, {"id": "clip12", "task": "Fabric seam stitching", "spec": "Stitching a cloth seam by machine", "env": "Retail Trade", "country": "India", "speech": 28}, {"id": "clip13", "task": "Food ingredient peeling", "spec": "Peeling an onion with a knife", "env": "Food and Beverage", "country": "India", "speech": 28}, {"id": "clip14", "task": "Hair cutting", "spec": "Trimming hair with comb and scissors", "env": "Beauty and Grooming", "country": "India", "speech": 28}, {"id": "clip15", "task": "Surface sanding", "spec": "Sanding an automotive trim piece", "env": "Manufacturing", "country": "India", "speech": 27}, {"id": "clip16", "task": "Equipment servicing", "spec": "Adjusting the motorcycle headlight", "env": "Fitness and Sport", "country": "India", "speech": 27}, {"id": "clip17", "task": "Electrical wiring", "spec": "Joining lamp wires by hand", "env": "Repair and Servicing", "country": "India", "speech": 27}, {"id": "clip18", "task": "Package sealing", "spec": "Sealing a cardboard box with tape", "env": "Warehousing and Logistics", "country": "India", "speech": 27}, {"id": "clip19", "task": "Rebar tying", "spec": "Tying wire around rebar intersections", "env": "Construction", "country": "India", "speech": 27}, {"id": "clip20", "task": "Fabric edge preparation", "spec": "Aligning fabric strip along cloth edge", "env": "Textiles and Garments", "country": "India", "speech": 26}, {"id": "clip21", "task": "Product wrapping", "spec": "Wrapping food in a sheet", "env": "Hospitality", "country": "India", "speech": 26}, {"id": "clip22", "task": "Carton assembly", "spec": "Folding cardboard inserts into packages", "env": "Warehousing and Logistics", "country": "India", "speech": 26}, {"id": "clip23", "task": "Dough rolling and flattening", "spec": "Rolling dough flat with a pin", "env": "Hospitality", "country": "India", "speech": 26}, {"id": "clip24", "task": "Material forming", "spec": "Crocheting stitches along fabric edge", "env": "Retail Trade", "country": "India", "speech": 26}, {"id": "clip25", "task": "Sheet material folding", "spec": "Folding and pinching package edges closed", "env": "Hospitality", "country": "India", "speech": 25}, {"id": "clip26", "task": "Filled food assembly", "spec": "Filling and sealing a dumpling", "env": "Food and Beverage", "country": "India", "speech": 25}, {"id": "clip27", "task": "Measuring and marking", "spec": "Measuring and marking a stone tile", "env": "Retail Trade", "country": "India", "speech": 25}, {"id": "clip28", "task": "Filled food assembly", "spec": "Filling and sealing dough parcels", "env": "Food and Beverage", "country": "India", "speech": 24}, {"id": "clip29", "task": "Component disassembly", "spec": "Inspecting and rotating the fan motor", "env": "Repair and Servicing", "country": "India", "speech": 24}, {"id": "clip30", "task": "Electrical wiring", "spec": "Connecting wires to an electrical switchboard", "env": "Construction", "country": "India", "speech": 22}, {"id": "clip31", "task": "Film removal", "spec": "Peeling protective film from a surface", "env": "Waste Management", "country": "India", "speech": 22}, {"id": "clip32", "task": "Beard trimming", "spec": "Adjusting a hair clipper blade", "env": "Beauty and Grooming", "country": "India", "speech": 22}, {"id": "clip33", "task": "Food ingredient peeling", "spec": "Peeling a vegetable over a bowl", "env": "Residential", "country": "India", "speech": 21}, {"id": "clip34", "task": "Component fitting and assembly", "spec": "Aligning wooden strips on panel", "env": "Handcraft & Woodwork", "country": "India", "speech": 21}, {"id": "clip35", "task": "Rope untangling", "spec": "Untangling a tangled wire by hand", "env": "Construction", "country": "India", "speech": 21}, {"id": "clip36", "task": "Sheet material cutting", "spec": "Folding and creasing a paper cutout edge", "env": "Textiles and Garments", "country": "India", "speech": 20}, {"id": "clip37", "task": "Measuring and marking", "spec": "Measuring and marking a wood panel", "env": "Residential", "country": "India", "speech": 20}, {"id": "clip38", "task": "Vinyl film application", "spec": "Applying vinyl film to side mirror", "env": "Automobile", "country": "India", "speech": 19}, {"id": "clip39", "task": "Label and graphic application", "spec": "Applying labels to plastic bags", "env": "Retail Trade", "country": "India", "speech": 19}, {"id": "clip40", "task": "Food ingredient cutting", "spec": "Chopping vegetables on a cutting board", "env": "Residential", "country": "India", "speech": 18}, {"id": "clip41", "task": "Carton assembly", "spec": "Folding and shaping a paper bag", "env": "Manufacturing", "country": "India", "speech": 18}, {"id": "clip42", "task": "Masking tape application", "spec": "Applying tape along a sheet edge", "env": "Construction", "country": "India", "speech": 18}, {"id": "clip43", "task": "Product wrapping", "spec": "Opening plastic wrap around paper ream", "env": "Printing and Design", "country": "India", "speech": 17}, {"id": "clip44", "task": "Fabric cutting", "spec": "Cutting cloth along its edge", "env": "Agriculture and Farming", "country": "India", "speech": 17}, {"id": "clip45", "task": "Flower arranging", "spec": "Tying flowers onto a garland", "env": "Retail Trade", "country": "India", "speech": 17}, {"id": "clip46", "task": "Hair cutting", "spec": "Trimming hair beside the client's ear", "env": "Beauty and Grooming", "country": "India", "speech": 16}, {"id": "clip47", "task": "Material forming", "spec": "Bending wire around a jig", "env": "Manufacturing", "country": "India", "speech": 14}, {"id": "clip48", "task": "Die-cut waste stripping", "spec": "Stripping waste from a label sheet", "env": "Manufacturing", "country": "India", "speech": 14}, {"id": "clip49", "task": "Material bundling", "spec": "Binding sticks together with cord", "env": "Hospitality", "country": "India", "speech": 12}, {"id": "clip50", "task": "Metal cutting", "spec": "Cutting a metal rod with an angle grinder", "env": "Construction", "country": "India", "speech": 12}];
-const grid=document.getElementById('grid'), fl=document.getElementById('filters');
-function card(c){
-  const el=document.createElement('article'); el.className='card'; el.dataset.env=c.env;
+const D=[{"id": "c72f383f0", "task": "Measuring and marking", "spec": "Measuring the slab beside the rebar cage", "env": "Construction", "country": "India", "speech": 27, "own": 20}, {"id": "cda70348a", "task": "Textile folding", "spec": "Folding garments on a bed", "env": "Retail Trade", "country": "India", "speech": 30, "own": 19}, {"id": "ca14b2524", "task": "Label backing removal", "spec": "Peeling labels from backing rolls", "env": "Textiles and Garments", "country": "India", "speech": 21, "own": 19}, {"id": "cdbdb9401", "task": "Hair cutting", "spec": "Trimming a client's hair with scissors", "env": "Beauty and Grooming", "country": "India", "speech": 28, "own": 16}, {"id": "ca12bcbd1", "task": "Food preparation", "spec": "Separating pomegranate seeds by hand", "env": "Residential", "country": "India", "speech": 30, "own": 15}, {"id": "c37ff0264", "task": "Packet sorting", "spec": "Separating connected sachets by hand", "env": "Retail Trade", "country": "India", "speech": 27, "own": 15}, {"id": "c11f86e89", "task": "Fabric edge preparation", "spec": "Folding cloth edges for sewing", "env": "Textiles and Garments", "country": "India", "speech": 24, "own": 15}, {"id": "c3c82655d", "task": "Electrical equipment repair", "spec": "Inspecting and testing a smartphone", "env": "Retail Trade", "country": "India", "speech": 25, "own": 14}, {"id": "c84558658", "task": "Packet sorting", "spec": "Sorting product packets into groups", "env": "Retail Trade", "country": "India", "speech": 22, "own": 14}, {"id": "cbafd8ccb", "task": "Equipment servicing", "spec": "Scrubbing and rinsing a scooter component", "env": "Fitness and Sport", "country": "India", "speech": 29, "own": 13}, {"id": "c232b2b2f", "task": "Package sealing", "spec": "Sealing a cardboard box with tape", "env": "Warehousing and Logistics", "country": "India", "speech": 27, "own": 13}, {"id": "c49332589", "task": "Textile machine threading", "spec": "Preparing thread for a sewing machine", "env": "Textiles and Garments", "country": "India", "speech": 20, "own": 13}, {"id": "ca690ef49", "task": "Garment seam unpicking", "spec": "Unpicking stitches from a garment seam", "env": "Sanitation Services", "country": "India", "speech": 30, "own": 12}, {"id": "c887b397e", "task": "Weed removal", "spec": "Pulling weeds from the soil", "env": "Live Events and Entertainment", "country": "India", "speech": 29, "own": 12}, {"id": "c7e38e85b", "task": "Payment processing", "spec": "Counting and sorting banknotes", "env": "Retail Trade", "country": "India", "speech": 18, "own": 12}, {"id": "c9e48ad1b", "task": "Food mixture preparation", "spec": "Pressing and mixing food in a small bowl", "env": "Hospitality", "country": "India", "speech": 16, "own": 12}, {"id": "ceb00f853", "task": "Net repair", "spec": "Stitching mesh with a needle", "env": "Printing and Design", "country": "India", "speech": 22, "own": 11}, {"id": "ca100e24c", "task": "Plastering", "spec": "Spreading plaster across a board", "env": "Construction", "country": "India", "speech": 22, "own": 10}, {"id": "c254f0479", "task": "Filled food assembly", "spec": "Assembling a buttered filled sandwich", "env": "Hospitality", "country": "India", "speech": 22, "own": 10}, {"id": "ce243d1a8", "task": "Food ingredient peeling", "spec": "Peeling onions over a tray", "env": "Food and Beverage", "country": "India", "speech": 20, "own": 10}, {"id": "c9c1bb7db", "task": "Electrical wiring", "spec": "Connecting wires to a machine", "env": "Construction", "country": "India", "speech": 18, "own": 10}, {"id": "c250e61b0", "task": "Surface coating", "spec": "Painting an ornamental gate", "env": "Construction", "country": "India", "speech": 11, "own": 10}, {"id": "cd9ce5db0", "task": "Electrical wiring", "spec": "Connecting wires inside a fan motor", "env": "Repair and Servicing", "country": "India", "speech": 30, "own": 9}, {"id": "c622cb182", "task": "Parcel scanning and sorting", "spec": "Scanning and sorting shipment paperwork", "env": "Warehousing and Logistics", "country": "India", "speech": 30, "own": 8}, {"id": "c1b54d83d", "task": "Seedling planting", "spec": "Firming soil around a newly planted seedling", "env": "Agriculture and Farming", "country": "India", "speech": 30, "own": 8}, {"id": "c6f4fb390", "task": "Electrical equipment repair", "spec": "Working a screwdriver around a motorcycle electrical component", "env": "Repair and Servicing", "country": "India", "speech": 25, "own": 8}, {"id": "c7807ebd3", "task": "Masking tape application", "spec": "Applying tape across the worktable", "env": "Manufacturing", "country": "India", "speech": 22, "own": 8}, {"id": "c58c98b9d", "task": "Material forming", "spec": "Hammering and straightening metal strips", "env": "Manufacturing", "country": "India", "speech": 16, "own": 8}, {"id": "c11a60f02", "task": "Equipment servicing", "spec": "Applying oil to a motorcycle engine", "env": "Automobile", "country": "India", "speech": 14, "own": 8}, {"id": "c96a17b27", "task": "Label backing removal", "spec": "Peeling backing from paper label", "env": "Warehousing and Logistics", "country": "India", "speech": 14, "own": 8}, {"id": "c43363001", "task": "Food cooking", "spec": "Mixing ingredients and cooking them in a pan", "env": "Hospitality", "country": "India", "speech": 12, "own": 8}, {"id": "cc7691748", "task": "Food ingredient peeling", "spec": "Scraping and sorting nuts", "env": "Food and Beverage", "country": "India", "speech": 30, "own": 7}, {"id": "c8b4a5510", "task": "Masking tape application", "spec": "Wrapping tape around a hose end", "env": "Construction", "country": "India", "speech": 27, "own": 7}, {"id": "c80482e0b", "task": "Material handling", "spec": "Folding and sorting bags", "env": "Textiles and Garments", "country": "India", "speech": 13, "own": 7}, {"id": "c12a86bf8", "task": "Package sealing", "spec": "Folding and pressing snack packet tops closed", "env": "Retail Trade", "country": "India", "speech": 10, "own": 7}, {"id": "c2672537b", "task": "Surface coating", "spec": "Brushing adhesive onto wooden strips", "env": "Construction", "country": "India", "speech": 26, "own": 6}, {"id": "c81bd27e9", "task": "Plastering", "spec": "Smoothing plaster onto an exterior facade", "env": "Construction", "country": "India", "speech": 23, "own": 6}, {"id": "c5d1106e3", "task": "Paper handling", "spec": "Removing damaged outer strip from paper roll", "env": "Textiles and Garments", "country": "India", "speech": 23, "own": 6}, {"id": "cb4d92cb7", "task": "Crop harvesting", "spec": "Loosening soil to pull plants", "env": "Agriculture and Farming", "country": "India", "speech": 19, "own": 6}, {"id": "c0f82b599", "task": "Payment processing", "spec": "Counting and sorting banknotes", "env": "Hospitality", "country": "India", "speech": 22, "own": 5}, {"id": "c7f014dae", "task": "Food ingredient cutting", "spec": "Slicing vegetables into a plate", "env": "Residential", "country": "India", "speech": 28, "own": 4}, {"id": "c5cb62ac1", "task": "Sheet material cutting", "spec": "Cutting printed motifs from a sheet", "env": "Manufacturing", "country": "India", "speech": 26, "own": 4}, {"id": "c1d457516", "task": "Crop harvesting", "spec": "Picking produce from crop plants", "env": "Agriculture and Farming", "country": "India", "speech": 28, "own": 3}, {"id": "c63a93eca", "task": "Rebar tying", "spec": "Tying a sheet onto wire mesh", "env": "Construction", "country": "India", "speech": 26, "own": 3}, {"id": "cc6b33b35", "task": "Grass cutting", "spec": "Cutting grass with a sickle", "env": "Fitness and Sport", "country": "India", "speech": 19, "own": 3}, {"id": "c47ace9fd", "task": "Bricklaying", "spec": "Applying mortar to stone masonry", "env": "Construction", "country": "India", "speech": 19, "own": 2}, {"id": "cac0f2112", "task": "Food cooking", "spec": "Adding coated food pieces to a wok", "env": "Hospitality", "country": "India", "speech": 29, "own": 1}, {"id": "c31cd020e", "task": "Food sorting", "spec": "Separating garlic bulbs by hand", "env": "Warehousing and Logistics", "country": "India", "speech": 27, "own": 1}, {"id": "c74b3fc03", "task": "Concrete finishing", "spec": "Spreading mortar across a roof slab", "env": "Construction", "country": "India", "speech": 30, "own": 0}, {"id": "c9d752eff", "task": "Dough shaping", "spec": "Rolling dough portions into ropes", "env": "Food and Beverage", "country": "India", "speech": 30, "own": 0}, {"id": "c10f559f9", "task": "Utensil washing", "spec": "Wiping a plate with a cloth", "env": "Hospitality", "country": "India", "speech": 27, "own": 1}, {"id": "c0239a666", "task": "Scrap material sorting", "spec": "Sorting cardboard strips from sheets", "env": "Manufacturing", "country": "India", "speech": 17, "own": 4}, {"id": "cf3a73361", "task": "Component disassembly", "spec": "Disassembling scooter headlight and wiring", "env": "Automobile", "country": "India", "speech": 13, "own": 7}, {"id": "cdef7f2a9", "task": "Beard trimming", "spec": "Shaving the client's face with a razor", "env": "Beauty and Grooming", "country": "India", "speech": 16, "own": 5}, {"id": "c171a0f64", "task": "Weed removal", "spec": "Pulling weeds and loosening crop soil", "env": "Agriculture and Farming", "country": "India", "speech": 27, "own": 0}, {"id": "cb5768683", "task": "Fabric cutting", "spec": "Cutting folded cloth into strips", "env": "Textiles and Garments", "country": "India", "speech": 23, "own": 3}, {"id": "c3f5d18bc", "task": "Carton assembly", "spec": "Folding cardboard inserts into packages", "env": "Warehousing and Logistics", "country": "India", "speech": 26, "own": 0}, {"id": "c93744445", "task": "Hair cutting", "spec": "Trimming hair around client's ear", "env": "Beauty and Grooming", "country": "India", "speech": 26, "own": 1}, {"id": "c1d9dacb4", "task": "Surface scraping", "spec": "Scraping grime from gate ledge", "env": "Live Events and Entertainment", "country": "India", "speech": 30, "own": 0}, {"id": "cb1527762", "task": "Printed product assembly", "spec": "Sewing paper sheets together with thread", "env": "Printing and Design", "country": "India", "speech": 28, "own": 0}, {"id": "c31b0f99a", "task": "Dough shaping", "spec": "Portioning and shaping dough pieces", "env": "Food and Beverage", "country": "India", "speech": 15, "own": 3}, {"id": "c40027baf", "task": "Surface scraping", "spec": "Scraping a workpiece on stone", "env": "Live Events and Entertainment", "country": "India", "speech": 27, "own": 0}, {"id": "c7172b8e2", "task": "Fabric cutting", "spec": "Cutting ribbon into lengths", "env": "Retail Trade", "country": "India", "speech": 14, "own": 5}, {"id": "c2d375ae7", "task": "Seedling planting", "spec": "Planting and pulling weeds by hand", "env": "Agriculture and Farming", "country": "India", "speech": 22, "own": 0}, {"id": "c6d7b6b72", "task": "Grass cutting", "spec": "Trimming grass along a paved edge", "env": "Hospitality", "country": "India", "speech": 25, "own": 0}, {"id": "ccd053bfc", "task": "Fabric seam stitching", "spec": "Stitching fabric edges with sewing machine", "env": "Textiles and Garments", "country": "India", "speech": 26, "own": 0}, {"id": "c7c40c6d3", "task": "Sheet material cutting", "spec": "Cutting a paper strip into sections", "env": "Sanitation Services", "country": "India", "speech": 28, "own": 0}, {"id": "c26292632", "task": "Surface cleaning", "spec": "Wiping down a gym exercise machine", "env": "Fitness and Sport", "country": "India", "speech": 27, "own": 0}, {"id": "c556e47c3", "task": "Printing", "spec": "Pressing a squeegee across a screen frame", "env": "Hospitality", "country": "India", "speech": 14, "own": 3}, {"id": "c04f68990", "task": "Fabric edge preparation", "spec": "Trimming excess fabric edging with shears", "env": "Retail Trade", "country": "India", "speech": 14, "own": 3}];            // all clips: page clips first (in published order), then reserves
+const PUB=["c72f383f0", "cda70348a", "ca14b2524", "cdbdb9401", "ca12bcbd1", "c37ff0264", "c11f86e89", "c3c82655d", "c84558658", "cbafd8ccb", "c232b2b2f", "c49332589", "ca690ef49", "c887b397e", "c7e38e85b", "c9e48ad1b", "ceb00f853", "ca100e24c", "c254f0479", "ce243d1a8", "c9c1bb7db", "c250e61b0", "cd9ce5db0", "c622cb182", "c1b54d83d", "c6f4fb390", "c7807ebd3", "c58c98b9d", "c11a60f02", "c96a17b27", "c43363001", "cc7691748", "c8b4a5510", "c80482e0b", "c12a86bf8", "c2672537b", "c81bd27e9", "c5d1106e3", "cb4d92cb7", "c0f82b599", "c7f014dae", "c5cb62ac1", "c1d457516", "c63a93eca", "cc6b33b35", "c47ace9fd", "cac0f2112", "c31cd020e", "c74b3fc03", "c9d752eff"];     // published order of page clips
+const KEY='sac-edit-v2';
+const EDIT=new URLSearchParams(location.search).has('edit');
+if(EDIT) document.body.classList.add('editing');
+const byId=Object.fromEntries(D.map(c=>[c.id,c]));
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY)||'null'); if(s&&Array.isArray(s.order)) return s;}catch(e){} return null}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({order:st.order,removed:st.removed,t:Date.now()}))}catch(e){}}
+let st=load()||{order:PUB.slice(),removed:[]};
+st.order=st.order.filter(id=>byId[id]); st.removed=st.removed.filter(id=>byId[id]&&!st.order.includes(id));
+const cards={};
+function chip(row,txt,cls){if(!txt)return;const s=document.createElement('span');s.className='chip '+(cls||'');s.textContent=txt;row.appendChild(s);}
+function mk(c){
+  const el=document.createElement('article'); el.className='card'; el.dataset.env=c.env; el.dataset.id=c.id;
   el.innerHTML=`<video controls playsinline preload="none" poster="clips/${c.id}.jpg" src="clips/${c.id}.mp4"></video>
-  <div class="meta"><div class="t"></div><div class="s"></div><div class="row"></div></div>`;
+  <div class="meta"><div class="t"></div><div class="s"></div><div class="row"></div></div><div class="tools"></div>`;
   el.querySelector('.t').textContent=c.spec||c.task;
   el.querySelector('.s').textContent=c.spec?c.task:'';
   const row=el.querySelector('.row');
-  for(const [txt,cls] of [[c.env,''],[c.country,''],[`speech ≈ ${c.speech} s of 30`,'sp']]){ if(!txt) continue; const s=document.createElement('span'); s.className='chip '+cls; s.textContent=txt; row.appendChild(s);}
+  chip(row,c.env); chip(row,c.country);
+  if(c.own>=8) chip(row,'wearer speaking','own'); chip(row,`speech ≈ ${c.speech} s of 30`,'sp');
   return el;
 }
-D.forEach(c=>grid.appendChild(card(c)));
-document.addEventListener('play',e=>{document.querySelectorAll('video').forEach(v=>{if(v!==e.target)v.pause()})},true);
-const envs=[...new Set(D.map(c=>c.env).filter(Boolean))].sort();
+function tools(el,where){
+  const t=el.querySelector('.tools'); t.innerHTML='';
+  const id=el.dataset.id; const num=document.createElement('span'); num.className='num'; t.appendChild(num);
+  const b=(txt,fn,cls)=>{const x=document.createElement('button');x.className='btn '+(cls||'');x.textContent=txt;x.onclick=fn;t.appendChild(x);};
+  if(where==='page'){ num.textContent=`#${st.order.indexOf(id)+1} · ${id}`;
+    b('↑ Top',()=>mv(id,'top')); b('↓ Bottom',()=>mv(id,'bottom')); b('✕ Delete',()=>mv(id,'remove'),'del');}
+  else if(where==='removed'){ num.textContent=id; b('Restore',()=>mv(id,'bottom'));}
+  else { num.textContent=id; b('Add at top',()=>mv(id,'top')); b('Add at bottom',()=>mv(id,'bottom'));}
+}
+function mv(id,op){
+  st.order=st.order.filter(x=>x!==id); st.removed=st.removed.filter(x=>x!==id);
+  if(op==='top') st.order.unshift(id); else if(op==='bottom') st.order.push(id); else st.removed.push(id);
+  save(); render(); toast(op==='remove'?'Deleted '+id:op==='top'?'Moved '+id+' to top':'Moved '+id+' to bottom');
+}
+function render(){
+  const g=document.getElementById('grid');
+  st.order.forEach(id=>{const el=cards[id]||(cards[id]=mk(byId[id])); g.appendChild(el); if(EDIT) tools(el,'page');});
+  const rm=document.getElementById('removed'), rs=document.getElementById('reserve');
+  const inPage=new Set(st.order), inRm=new Set(st.removed);
+  D.forEach(c=>{const el=cards[c.id]||(cards[c.id]=mk(c));
+    if(inPage.has(c.id)) return;
+    if(!EDIT){el.remove();return;}
+    if(inRm.has(c.id)){rm.appendChild(el);tools(el,'removed');}
+    else {rs.appendChild(el);tools(el,'reserve');}
+  });
+  st.removed.forEach(id=>rm.appendChild(cards[id]));
+  document.getElementById('removedSec').style.display=EDIT&&st.removed.length?'':'none';
+  document.getElementById('nlede').textContent=document.getElementById('nfact').textContent=st.order.length;
+  const nr=D.length-st.order.length-st.removed.length;
+  document.getElementById('cnt').textContent=`${st.order.length} on page · ${st.removed.length} deleted · ${nr} in reserve`;
+  filters();
+}
 let cur='All';
-function setF(e){cur=e;[...fl.querySelectorAll('button')].forEach(b=>b.classList.toggle('on',b.textContent.startsWith(e)));
-  grid.querySelectorAll('.card').forEach(c=>c.style.display=(e==='All'||c.dataset.env===e)?'':'none');}
-['All',...envs].forEach(e=>{const b=document.createElement('button');const n=e==='All'?D.length:D.filter(c=>c.env===e).length;b.textContent=`${e} · ${n}`;b.onclick=()=>setF(e);fl.appendChild(b);});
-setF('All');
+function filters(){
+  const fl=document.getElementById('filters'); fl.innerHTML='';
+  const vis=st.order.map(id=>byId[id]); const envs=[...new Set(vis.map(c=>c.env).filter(Boolean))].sort();
+  if(cur!=='All'&&!envs.includes(cur)) cur='All';
+  ['All',...envs].forEach(e=>{const b=document.createElement('button');const n=e==='All'?vis.length:vis.filter(c=>c.env===e).length;
+    b.textContent=`${e} · ${n}`;b.className=e===cur?'on':'';b.onclick=()=>{cur=e;applyF();filters();};fl.appendChild(b);});
+  applyF();
+}
+function applyF(){document.querySelectorAll('#grid .card').forEach(c=>c.style.display=(cur==='All'||c.dataset.env===cur)?'':'none');}
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),1400);}
+document.getElementById('copy').onclick=async()=>{const txt=JSON.stringify({order:st.order,removed:st.removed});
+  try{await navigator.clipboard.writeText(txt);toast('Order copied — paste it to Claude');}catch(e){prompt('Copy this:',txt);}};
+document.getElementById('reset').onclick=()=>{if(!confirm('Reset to the published order?'))return;st={order:PUB.slice(),removed:[]};save();
+  document.querySelectorAll('.card').forEach(c=>c.remove());render();};
+document.getElementById('done').href=location.pathname;
+document.addEventListener('play',e=>{document.querySelectorAll('video').forEach(v=>{if(v!==e.target)v.pause()})},true);
+render();
 </script>
 </body>
 </html>
